@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZK-Playground | Zero-Knowledge Proofs</title>
+    <title>ZK-Playground | Natural Zero-Knowledge</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
 
         body {
             margin: 0;
             overflow: hidden;
-            background-color: #050508;
+            background-color: #fcfbf7; /* Whitewashed background */
             font-family: 'Share Tech Mono', monospace;
-            color: #fff;
+            color: #2c3e2d; /* Deep olive text */
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -42,9 +42,9 @@
             margin-bottom: 20px;
         }
         .tab-btn {
-            background: rgba(0, 0, 0, 0.8);
-            border: 2px solid #00ffff;
-            color: #00ffff;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #556b2f; /* Olive green */
+            color: #556b2f;
             padding: 12px 25px;
             cursor: pointer;
             font-family: 'Share Tech Mono', monospace;
@@ -53,20 +53,21 @@
             transition: 0.3s;
             border-radius: 8px;
             letter-spacing: 2px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
         }
         .tab-btn:hover, .tab-btn.active {
-            background: #00ffff;
-            color: #000;
-            box-shadow: 0 0 30px #00ffff;
+            background: #556b2f;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(85, 107, 47, 0.4);
         }
 
         .panel {
-            background: rgba(10, 15, 30, 0.75);
-            backdrop-filter: blur(25px);
-            border: 1px solid rgba(0, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(85, 107, 47, 0.3);
             padding: 30px;
             border-radius: 16px;
-            box-shadow: 0 0 50px rgba(0, 255, 255, 0.1), inset 0 0 20px rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
             display: none;
             text-align: center;
         }
@@ -74,68 +75,67 @@
             display: block;
         }
 
-        h2 { margin-top: 0; color: #00ffff; font-size: 2em; text-shadow: 0 0 15px #00ffff; letter-spacing: 3px;}
-        p { color: #ccc; font-size: 1em; line-height: 1.5; margin-bottom: 20px;}
+        h2 { margin-top: 0; color: #556b2f; font-size: 2em; letter-spacing: 3px;}
+        p { color: #4a5d4b; font-size: 1em; line-height: 1.5; margin-bottom: 20px;}
         
         input {
             width: 80%;
             max-width: 350px;
             padding: 15px;
-            background: rgba(0, 0, 0, 0.8);
-            border: 2px solid #00ffff;
-            color: #00ffff;
+            background: #fff;
+            border: 2px solid #556b2f;
+            color: #2c3e2d;
             font-family: 'Share Tech Mono', monospace;
             font-size: 1.2em;
             text-align: center;
             outline: none;
             margin-bottom: 15px;
             border-radius: 8px;
-            box-shadow: inset 0 0 15px rgba(0,255,255,0.2);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
         }
         
         button.action-btn {
             padding: 15px 30px;
-            background: transparent;
-            border: 2px solid #00ffff;
-            color: #00ffff;
+            background: #d87093; /* Bougainvillea Pink */
+            border: 2px solid #c85a7c;
+            color: #fff;
             font-family: 'Share Tech Mono', monospace;
             font-size: 1.1em;
             cursor: pointer;
             transition: 0.3s;
             border-radius: 8px;
             letter-spacing: 2px;
-            box-shadow: 0 0 15px rgba(0,255,255,0.2);
+            box-shadow: 0 4px 10px rgba(216, 112, 147, 0.3);
             margin: 5px;
+            font-weight: bold;
         }
         button.action-btn:hover {
-            background: #00ffff;
-            color: #000;
-            box-shadow: 0 0 40px #00ffff;
+            background: #c85a7c;
+            box-shadow: 0 4px 20px rgba(216, 112, 147, 0.5);
         }
 
-        /* Terminal Output for the Math */
         .math-box {
-            background: rgba(0,0,0,0.8);
-            border: 1px solid #333;
+            background: #f4f4f4;
+            border: 1px solid #dcdcdc;
             border-radius: 8px;
             padding: 15px;
             margin-top: 15px;
             text-align: left;
             font-size: 0.85em;
-            color: #a6e3a1;
+            color: #2c3e2d;
             height: 120px;
             overflow-y: auto;
             display: none;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
         }
         .math-box div { margin-bottom: 5px; }
-        .math-highlight { color: #f38ba8; font-weight: bold; }
-        .math-success { color: #00ff88; font-weight: bold; text-shadow: 0 0 10px #00ff88; }
-        .math-fail { color: #ff0000; font-weight: bold; text-shadow: 0 0 10px #ff0000; }
+        .math-highlight { color: #d87093; font-weight: bold; } /* Pink math */
+        .math-success { color: #556b2f; font-weight: bold; } /* Olive green */
+        .math-fail { color: #b22222; font-weight: bold; } /* Firebrick red */
 
-        .status { margin-top: 15px; font-weight: bold; font-size: 1.1em; color: #fff; min-height: 30px; text-shadow: 0 0 10px #fff;}
-        .status.red { color: #ff0000; text-shadow: 0 0 10px #ff0000; }
-        .status.green { color: #00ff88; text-shadow: 0 0 10px #00ff88; }
+        .status { margin-top: 15px; font-weight: bold; font-size: 1.1em; color: #2c3e2d; min-height: 30px;}
+        .status.red { color: #b22222; }
+        .status.green { color: #556b2f; }
     </style>
 </head>
 <body>
@@ -150,52 +150,45 @@
             <button class="tab-btn" onclick="switchTab(3)">3. Treasure Map</button>
         </div>
 
-        <!-- TAB 1: SCHNORR 3D -->
+        <!-- TAB 1 -->
         <div id="tab1" class="panel active">
             <h2>GhostPass 3D</h2>
-            <p>Type a password (e.g., <b>admin</b>). The correct password is <b>admin</b>.<br>The app will hash it into a massive number, and run the ZK math.</p>
+            <p>Type a password (e.g., <b>admin</b>). The correct password is <b>admin</b>.<br>The sphere shatters like glass, then reassembles.</p>
             
             <input type="text" id="secret-input" placeholder="Enter Password">
             <br>
             <button class="action-btn" onclick="runSchnorr()">INITIATE PROOF</button>
             
-            <!-- This shows the math -->
             <div class="math-box" id="math-terminal"></div>
-            
             <div class="status" id="schnorr-status">Awaiting input...</div>
         </div>
 
-        <!-- TAB 2: COLOR-BLIND BALLS -->
+        <!-- TAB 2 -->
         <div id="tab2" class="panel">
             <h2>Color-Blind Balls</h2>
             <p>You are the Verifier. The computer is the Prover.<br>You secretly decide to swap the balls or not. The computer must guess.</p>
-            
             <div style="display: flex; justify-content: center; gap: 30px; margin: 30px 0;">
-                <div class="ball" id="ball1" style="width:80px; height:80px; border-radius:50%; background:#ff0000; border:2px solid #fff;"></div>
-                <div class="ball" id="ball2" style="width:80px; height:80px; border-radius:50%; background:#00ff00; border:2px solid #fff;"></div>
+                <div class="ball" id="ball1" style="width:80px; height:80px; border-radius:50%; background:#d87093; border:2px solid #c85a7c; box-shadow: 0 4px 10px rgba(216,112,147,0.4);"></div>
+                <div class="ball" id="ball2" style="width:80px; height:80px; border-radius:50%; background:#556b2f; border:2px solid #3d4f22; box-shadow: 0 4px 10px rgba(85,107,47,0.4);"></div>
             </div>
-
             <div id="balls-controls">
                 <button class="action-btn" onclick="swapBalls(true)">Swap Balls</button>
                 <button class="action-btn" onclick="swapBalls(false)">Don't Swap</button>
             </div>
-            
             <div class="status" id="balls-status">Waiting for your move...</div>
         </div>
 
-        <!-- TAB 3: TREASURE MAP -->
+        <!-- TAB 3 -->
         <div id="tab3" class="panel">
             <h2>The Hidden Treasure</h2>
             <p>The Prover found a hidden star on the map.<br>They prove it by cropping a small area around it, without revealing the map.</p>
-            
-            <canvas id="treasure-canvas" width="400" height="250" style="border: 2px solid #00ffff; background:#000; border-radius:8px; margin-top:10px;"></canvas>
+            <canvas id="treasure-canvas" width="400" height="250" style="border: 2px solid #556b2f; background:#fff; border-radius:8px; margin-top:10px;"></canvas>
             <br>
             <button class="action-btn" onclick="proveTreasure()">Prove I found it</button>
             <button class="action-btn" onclick="generateMap()">New Map</button>
-            
             <div id="crop-container" style="display: none;">
                 <p style="margin-top: 15px; margin-bottom:5px;">Verifier sees this crop:</p>
-                <canvas id="crop-canvas" width="100" height="100" style="border: 4px solid #bd00ff; border-radius:8px; box-shadow: 0 0 30px #bd00ff;"></canvas>
+                <canvas id="crop-canvas" width="100" height="100" style="border: 4px solid #d87093; border-radius:8px;"></canvas>
             </div>
             <div class="status" id="treasure-status"></div>
         </div>
@@ -205,58 +198,65 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
     <script>
-        // ==========================================
-        // TAB SWITCHING
-        // ==========================================
+        // --- Tab Switching ---
         function switchTab(tabNum) {
             document.querySelectorAll('.tab-btn').forEach((btn, index) => btn.classList.toggle('active', index === tabNum - 1));
             document.querySelectorAll('.panel').forEach((panel, index) => panel.classList.toggle('active', index === tabNum - 1));
             if(tabNum === 3 && !mapGenerated) generateMap();
         }
 
-        // ==========================================
-        // TAB 1: 3D SCHNORR PROTOCOL
-        // ==========================================
+        // --- 3D Setup (Olive & Pink Theme) ---
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
         const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('webgl-canvas'), antialias: true, alpha: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(window.devicePixelRatio);
 
-        const particleCount = 8000; 
+        const particleCount = 6000; 
         const geometry = new THREE.BufferGeometry();
         const positions = new Float32Array(particleCount * 3);
         const originalPositions = new Float32Array(particleCount * 3);
-        const velocities = new Float32Array(particleCount * 3); 
+        const velocities = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+
+        const oliveColor = new THREE.Color(0x556b2f);
+        const pinkColor = new THREE.Color(0xd87093);
 
         for (let i = 0; i < particleCount; i++) {
             const theta = Math.random() * Math.PI * 2;
             const phi = Math.acos((Math.random() * 2) - 1);
-            const radius = 2.5 + Math.random() * 0.2;
+            const radius = 2.5 + Math.random() * 0.1; // Solid sphere
             const x = radius * Math.sin(phi) * Math.cos(theta);
             const y = radius * Math.sin(phi) * Math.sin(theta);
             const z = radius * Math.cos(phi);
+            
             positions[i * 3] = x; positions[i * 3 + 1] = y; positions[i * 3 + 2] = z;
             originalPositions[i * 3] = x; originalPositions[i * 3 + 1] = y; originalPositions[i * 3 + 2] = z;
+
+            // Mix olive and pink colors
+            const color = Math.random() > 0.3 ? oliveColor : pinkColor;
+            colors[i * 3] = color.r; colors[i * 3 + 1] = color.g; colors[i * 3 + 2] = color.b;
         }
 
         geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        const material = new THREE.PointsMaterial({ color: 0x00ffff, size: 0.05, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const material = new THREE.PointsMaterial({ 
+            size: 0.06, 
+            vertexColors: true, 
+            transparent: true, 
+            opacity: 0.8,
+            sizeAttenuation: true 
+        });
+        
         const particleSystem = new THREE.Points(geometry, material);
         scene.add(particleSystem);
         camera.position.z = 6;
 
-        let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
-        let targetX = 0, targetY = 0;
-        const windowHalfX = window.innerWidth / 2;
-        const windowHalfY = window.innerHeight / 2;
-
+        let mouseX = 0, mouseY = 0;
         document.addEventListener('mousemove', (e) => {
-            mouseX = (e.clientX - windowHalfX);
-            mouseY = (e.clientY - windowHalfY);
-            const dist = Math.sqrt(mouseX*mouseX + mouseY*mouseY);
-            const intensity = Math.max(0.02, 0.15 - (dist / 4000));
-            material.size = intensity;
+            mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
         });
 
         let isShattering = false;
@@ -264,29 +264,44 @@
 
         function animate() {
             requestAnimationFrame(animate);
-            targetX = mouseX * 0.001; targetY = mouseY * 0.001;
-            particleSystem.rotation.y += 0.002 + (targetX - particleSystem.rotation.y) * 0.05;
-            particleSystem.rotation.x += 0.001 + (targetY - particleSystem.rotation.x) * 0.05;
+            
+            // Slower, more elegant rotation
+            particleSystem.rotation.y += 0.001 + (mouseX * 0.005);
+            particleSystem.rotation.x += 0.001 + (mouseY * 0.005);
 
             const positions = geometry.attributes.position.array;
-            const time = Date.now() * 0.001;
 
             for (let i = 0; i < particleCount; i++) {
                 const ix = i * 3, iy = i * 3 + 1, iz = i * 3 + 2;
+                
                 if (isShattering) {
+                    // INITIAL SHATTER: Shoot particles outward fast
                     if (velocities[ix] === 0 && velocities[iy] === 0 && velocities[iz] === 0) {
-                        velocities[ix] = (Math.random() - 0.5) * 0.8;
-                        velocities[iy] = (Math.random() - 0.5) * 0.8;
-                        velocities[iz] = (Math.random() - 0.5) * 0.8;
+                        velocities[ix] = (Math.random() - 0.5) * 0.4;
+                        velocities[iy] = (Math.random() - 0.5) * 0.4;
+                        velocities[iz] = (Math.random() - 0.5) * 0.4;
                     }
-                    positions[ix] += velocities[ix]; positions[iy] += velocities[iy]; positions[iz] += velocities[iz];
+                    positions[ix] += velocities[ix];
+                    positions[iy] += velocities[iy];
+                    positions[iz] += velocities[iz];
+                    
+                    // Slow down the velocity over time (drag)
+                    velocities[ix] *= 0.98;
+                    velocities[iy] *= 0.98;
+                    velocities[iz] *= 0.98;
+                    
                 } else if (isReassembling) {
+                    // Move back to original position smoothly
                     positions[ix] += (originalPositions[ix] - positions[ix]) * 0.05;
                     positions[iy] += (originalPositions[iy] - positions[iy]) * 0.05;
                     positions[iz] += (originalPositions[iz] - positions[iz]) * 0.05;
+                    
+                    // Reset velocities so they are ready for next shatter
                     velocities[ix] = 0; velocities[iy] = 0; velocities[iz] = 0;
                 } else {
-                    positions[iy] += Math.sin(time + positions[ix]) * 0.002;
+                    // Idle breathing
+                    const time = Date.now() * 0.001;
+                    positions[iy] += Math.sin(time + positions[ix]) * 0.001;
                 }
             }
             geometry.attributes.position.needsUpdate = true;
@@ -300,30 +315,16 @@
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
 
-        // ==========================================
-        // THE REAL CRYPTO MATH & HASHING
-        // ==========================================
+        // --- ZK Math Logic ---
         const P = 23n, G = 5n;
-        const CORRECT_PASSWORD = "admin"; // The real password
+        const CORRECT_PASSWORD = "admin";
 
-        // Helper to write to the terminal box
-        function logMath(text, className = "") {
-            const box = document.getElementById('math-terminal');
-            box.style.display = 'block';
-            const div = document.createElement('div');
-            if (className) div.className = className;
-            div.innerHTML = text;
-            box.appendChild(div);
-            box.scrollTop = box.scrollHeight;
-        }
-
-        // Fake SHA-256 hash (converts text to a massive BigInt)
         function hashPassword(str) {
             let hash = 0n;
             for (let i = 0; i < str.length; i++) {
-                hash = (hash * 31n + BigInt(str.charCodeAt(i))) % 10000000000000000000n;
+                hash = (hash * 31n + BigInt(str.charCodeAt(i))) % 1000000000000000n;
             }
-            return hash + 1n; // Ensure it's not 0
+            return hash + 1n; 
         }
 
         function modPow(base, exp, mod) {
@@ -335,6 +336,15 @@
             return result;
         }
 
+        function logMath(text, className = "") {
+            const box = document.getElementById('math-terminal');
+            const div = document.createElement('div');
+            if (className) div.className = className;
+            div.innerHTML = text;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
         async function runSchnorr() {
             const status = document.getElementById('schnorr-status');
             const mathBox = document.getElementById('math-terminal');
@@ -342,105 +352,83 @@
             
             if (!inputVal) return;
             
-            mathBox.innerHTML = ""; // Clear terminal
+            mathBox.innerHTML = ""; 
+            mathBox.style.display = 'block'; 
             status.className = 'status';
-            status.innerHTML = "💥 SHATTERING AGENTS...";
+            status.innerHTML = "Glass Shattering...";
             
-            // 1. Shatter
+            // Trigger Shatter
             isShattering = true;
             isReassembling = false;
-            material.color.setHex(0x00ffff); 
-            await new Promise(r => setTimeout(r, 1000)); 
+            
+            // Wait 1.5 seconds for the shatter to settle
+            await new Promise(r => setTimeout(r, 1500)); 
             isShattering = false;
 
-            // 2. Hash the password
-            logMath(`> Hashed Password to Secret (x): <span class="math-highlight">${hashPassword(inputVal)}</span>`);
-            await new Promise(r => setTimeout(r, 800));
-
-            // 3. Run the Protocol
+            status.innerHTML = "Reassembling Proof...";
+            
+            // Run Math
             let x = hashPassword(inputVal);
             let expected_x = hashPassword(CORRECT_PASSWORD);
             
-            // Public Key (y)
+            logMath(`> Hashed Password (x): <span class="math-highlight">${x.toString().slice(0, 12)}...</span>`);
+            await new Promise(r => setTimeout(r, 400));
+
             let y = modPow(G, x, P);
             let expected_y = modPow(G, expected_x, P);
             logMath(`> Public Key (y): <span class="math-highlight">${y}</span>`);
-            await new Promise(r => setTimeout(r, 800));
+            await new Promise(r => setTimeout(r, 400));
 
-            // Commitment (t)
             let r = BigInt(Math.floor(Math.random() * 100) + 1);
             let t = modPow(G, r, P);
-            logMath(`> Commitment (t): <span class="math-highlight">${t}</span> (sent to server)`);
-            await new Promise(r => setTimeout(r, 800));
+            logMath(`> Commitment (t): <span class="math-highlight">${t}</span>`);
+            await new Promise(r => setTimeout(r, 400));
 
-            // Challenge (c)
             let c = 1n;
-            logMath(`> Server Challenge (c): <span class="math-highlight">${c}</span> (received from server)`);
-            await new Promise(r => setTimeout(r, 800));
-
-            // Response (s)
             let s = (r + c * x) % (P - 1n);
-            logMath(`> Response (s): <span class="math-highlight">${s}</span>`);
-            await new Promise(r => setTimeout(r, 800));
-
-            // Verification
-            logMath(`> Verifying: L = g^s mod p = <span class="math-highlight">${modPow(G, s, P)}</span>`);
-            let right = (t * modPow(y, c, P)) % P;
-            logMath(`> Verifying: R = t * y^c mod p = <span class="math-highlight">${right}</span>`);
-            await new Promise(r => setTimeout(r, 800));
-
-            // Final check (Math passes AND the hashed password matches the expected one)
-            let left = modPow(G, s, P);
             
+            let left = modPow(G, s, P);
+            let right = (t * modPow(y, c, P)) % P;
+            
+            logMath(`> Verifying: L=${left}, R=${right}`);
+            await new Promise(r => setTimeout(r, 400));
+
             if (left === right && y === expected_y) {
                 status.innerHTML = "✅ Proof Valid. Access Granted.";
                 status.className = 'status green';
-                logMath("> L == R AND Public Key matches. <span class='math-success'>PROOF ACCEPTED</span>", "math-success");
+                logMath("> <span class='math-success'>PROOF ACCEPTED</span>", "math-success");
                 isReassembling = true;
-                material.color.setHex(0x00ff88); 
             } else {
                 status.innerHTML = "❌ Proof Failed. Incorrect Secret.";
                 status.className = 'status red';
-                logMath("> L != R OR Public Key mismatch. <span class='math-fail'>PROOF DENIED</span>", "math-fail");
+                logMath("> <span class='math-fail'>PROOF DENIED</span>", "math-fail");
                 isReassembling = true;
-                material.color.setHex(0xff0000); 
             }
 
             await new Promise(r => setTimeout(r, 1500));
             isReassembling = false;
         }
 
-        // ==========================================
-        // TAB 2: COLOR-BLIND BALLS
-        // ==========================================
+        // --- TAB 2 LOGIC ---
         let isSwapped = false;
         let computerScore = 0;
         let rounds = 0;
-
         function swapBalls(swap) {
             if (rounds >= 5) {
                 document.getElementById('balls-status').innerText = `Game Over. Computer guessed ${computerScore}/5 correctly.`;
                 if(computerScore >= 4) {
-                    document.getElementById('balls-status').innerHTML += "<br><span style='color:#00ff88'>Proof accepted! Balls are different colors.</span>";
+                    document.getElementById('balls-status').innerHTML += "<br><span style='color:#556b2f'>Proof accepted! Balls are different colors.</span>";
                 } else {
-                    document.getElementById('balls-status').innerHTML += "<br><span style='color:#ff0000'>Proof failed! Computer is guessing.</span>";
+                    document.getElementById('balls-status').innerHTML += "<br><span style='color:#b22222'>Proof failed! Computer is guessing.</span>";
                 }
                 return;
             }
-
             isSwapped = swap;
             const b1 = document.getElementById('ball1');
             const b2 = document.getElementById('ball2');
-            if (swap) {
-                b1.style.background = '#00ff00';
-                b2.style.background = '#ff0000';
-            } else {
-                b1.style.background = '#ff0000';
-                b2.style.background = '#00ff00';
-            }
-
+            if (swap) { b1.style.background = '#556b2f'; b2.style.background = '#d87093'; } 
+            else { b1.style.background = '#d87093'; b2.style.background = '#556b2f'; }
             const computerGuess = Math.random() < 0.9 ? isSwapped : !isSwapped; 
-            
             rounds++;
             if (computerGuess === isSwapped) {
                 computerScore++;
@@ -448,45 +436,32 @@
             } else {
                 document.getElementById('balls-status').innerText = `Round ${rounds}: Computer got it wrong! (${computerScore}/5)`;
             }
-
             setTimeout(() => {
-                b1.style.background = '#ff0000';
-                b2.style.background = '#00ff00';
+                b1.style.background = '#d87093'; b2.style.background = '#556b2f';
                 if (rounds >= 5) swapBalls(false); 
             }, 1000);
         }
 
-        // ==========================================
-        // TAB 3: TREASURE MAP
-        // ==========================================
+        // --- TAB 3 LOGIC ---
         let mapGenerated = false;
-        let treasureX = 0;
-        let treasureY = 0;
+        let treasureX = 0, treasureY = 0;
         const tCanvas = document.getElementById('treasure-canvas');
         const tCtx = tCanvas.getContext('2d');
-
         function generateMap() {
             mapGenerated = true;
             document.getElementById('crop-container').style.display = 'none';
             document.getElementById('treasure-status').innerText = '';
-            
-            tCtx.fillStyle = '#111';
-            tCtx.fillRect(0, 0, tCanvas.width, tCanvas.height);
-            
-            for (let i = 0; i < 30; i++) {
-                tCtx.fillStyle = `hsl(${Math.random() * 360}, 50%, 30%)`;
+            tCtx.fillStyle = '#fcfbf7'; tCtx.fillRect(0, 0, tCanvas.width, tCanvas.height);
+            for (let i = 0; i < 20; i++) {
+                tCtx.fillStyle = `rgba(85, 107, 47, 0.2)`; // Subtle olive blobs
                 tCtx.beginPath();
                 tCtx.arc(Math.random() * tCanvas.width, Math.random() * tCanvas.height, Math.random() * 40, 0, Math.PI * 2);
                 tCtx.fill();
             }
-
             treasureX = Math.floor(Math.random() * (tCanvas.width - 100)) + 50;
             treasureY = Math.floor(Math.random() * (tCanvas.height - 100)) + 50;
-            
-            tCtx.font = "50px Arial";
-            tCtx.fillText("⭐", treasureX - 25, treasureY + 15);
+            tCtx.font = "50px Arial"; tCtx.fillText("⭐", treasureX - 25, treasureY + 15);
         }
-
         function proveTreasure() {
             if (!mapGenerated) return;
             const cropCanvas = document.getElementById('crop-canvas');
